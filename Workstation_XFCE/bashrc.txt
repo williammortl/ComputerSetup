@@ -24,8 +24,6 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
-export PATH="$PATH:/home/wmortl/Applications"
-
 . ~/.aliases
 . ~/.prompt
 

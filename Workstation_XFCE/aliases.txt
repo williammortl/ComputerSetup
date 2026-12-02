@@ -7,3 +7,5 @@ alias dira='ls -la'
 # distrobox
 alias dev='distrobox enter dev'
 alias prod='distrobox enter prod'
+alias deb='distrobox enter deb'
+
