@@ -1,6 +1,25 @@
 #!/usr/bin/bash
 
 sudo apt update && sudo apt dist-upgrade -y
+
+#-------- on panther lake use this, can skip on non panther lake
+sudo tee /etc/apt/sources.list.d/trixie-backports.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie-backports
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
+
+sudo apt install -t trixie-backports \
+    mesa-libgallium \
+    libgl1-mesa-dri \
+    libegl-mesa0 \
+    libgbm1 \
+    libglx-mesa0 \
+    mesa-vulkan-drivers
+#--------
+
 sudo apt install \
     vim curl wget fastfetch yabasic basic256
 
