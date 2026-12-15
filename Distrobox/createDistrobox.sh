@@ -14,9 +14,18 @@ distrobox create \
   | sh
 
 distrobox create \
-  --name deb \
-  --image debian:stable \
-  --home /var/home/wmortl/Boxes/deb \
+  --name prod \
+  --image registry.fedoraproject.org/fedora:45 \
+  --home /var/home/wmortl/Boxes/prod \
+  --dry-run \
+  | sed 's/:ro:rslave/:ro,rslave/g' \
+  | tr '\n' ' ' \
+  | sh
+
+distrobox create \
+  --name ubnt \
+  --image docker.io/library/ubuntu:26.04 \
+  --home /var/home/wmortl/Boxes/ubnt \
   --dry-run \
   | sed 's/:ro:rslave/:ro,rslave/g' \
   | tr '\n' ' ' \

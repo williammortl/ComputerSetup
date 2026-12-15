@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 
-echo "Updating deb..."
-distrobox enter deb -- bash -lc "~/distroboxUpdate.sh"
+echo "Updating ubnt..."
+distrobox enter ubnt -- bash -lc "~/distroboxUpdate.sh"
 echo "Updating dev..."
 distrobox enter dev -- bash -lc "~/distroboxUpdate.sh"
 echo "Updating prod..."

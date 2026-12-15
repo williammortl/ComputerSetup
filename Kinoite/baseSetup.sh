@@ -1,7 +1,6 @@
 #!/usr/bin/bash
 
 sudo rpm-ostree install \
-    chromium \
     lm_sensors \
     distrobox \
     fastfetch \
@@ -43,39 +42,16 @@ for unit in sshd.service sshd.socket; do
     fi
 done
 
-# Disable xrdp, if installed
-for unit in xrdp.service xrdp-sesman.service; do
-    if systemctl cat "$unit" &>/dev/null; then
-        sudo systemctl disable --now "$unit"
-    fi
-done
-
-# Disable KDE Plasma's RDP server
-for unit in app-org.kde.krdpserver.service plasma-krdp_server.service; do
-    if systemctl --user cat "$unit" &>/dev/null; then
-        systemctl --user disable --now "$unit"
-    fi
-done
-
 echo "===== SSH SERVER ====="
 systemctl is-enabled sshd.service sshd.socket 2>&1
 systemctl is-active sshd.service sshd.socket 2>&1
 
-echo
-echo "===== KDE RDP SERVER ====="
-systemctl --user is-enabled app-org.kde.krdpserver.service 2>&1
-systemctl --user is-active app-org.kde.krdpserver.service 2>&1
-
-echo
-echo "===== XRDP SERVER ====="
-systemctl is-enabled xrdp.service xrdp-sesman.service 2>&1
-
-echo
-echo "===== LISTENING SSH/RDP PORTS ====="
-sudo ss -lntp '( sport = :22 or sport = :3389 )'
+# virt manager
+sudo systemctl enable --now virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket virtsecretd.socket virtnwfilterd.socket virtinterfaced.socket
+sudo virsh net-start default
+sudo virsh net-autostart default
 
 # flatpak access control
-flatpak override --user --nofilesystem=/var/home/wmortl/Personal
 flatpak override --user \
   --filesystem=/var/home/wmortl/VMs/DOS:rw \
   io.github.dosbox-staging

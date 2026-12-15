@@ -3,13 +3,12 @@
 sudo dnf update --refresh
 sudo dnf install \
     vim curl wget fastfetch \
-    texlive-scheme-medium texstudio \
-    vlc
+    texlive-scheme-medium texstudio
 
 distrobox-export --app texstudio
 
-distrobox-export --app vlc
-
-# don't forget zoom!
+# don't forget zoom and slack!
 
 distrobox-export --app zoom
+
+distrobox-export --app slack

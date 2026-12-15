@@ -2,28 +2,13 @@
 
 sudo apt update && sudo apt dist-upgrade -y
 
-#-------- on panther lake use this, can skip on non panther lake
-sudo tee /etc/apt/sources.list.d/trixie-backports.sources >/dev/null <<'EOF'
-Types: deb
-URIs: https://deb.debian.org/debian
-Suites: trixie-backports
-Components: main
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-EOF
-
-sudo apt install -t trixie-backports \
-    mesa-libgallium \
-    libgl1-mesa-dri \
-    libegl-mesa0 \
-    libgbm1 \
-    libglx-mesa0 \
-    mesa-vulkan-drivers
-#--------
-
 sudo apt install \
-    vim curl wget fastfetch yabasic basic256
+    vim curl wget fastfetch yabasic basic256 \
+    vlc ubuntu-restricted-extras
 
 distrobox-export --app basic256
+
+distrobox-export --app vlc
 
 curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg
 echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list
@@ -39,4 +24,3 @@ cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sou
 sudo apt update && sudo apt install signal-desktop
 
 distrobox-export --app signal-desktop
-
