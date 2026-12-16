@@ -15,6 +15,8 @@ sudo rpm-ostree install \
     virt-viewer
 
 sudo flatpak install \
+    org.mozilla.firefox \
+    io.gitlab.librewolf-community \
     org.gnome.Quadrapassel \
     org.gnome.Aisleriot \
     io.github.dosbox-staging \
@@ -29,7 +31,6 @@ sudo flatpak install \
     se.sjoerd.Graphs \
     io.dbeaver.DBeaverCommunity \
     io.podman_desktop.PodmanDesktop \
-    org.gnome.Epiphany \
     org.kde.marknote \
     org.kde.drawy \
     org.gnome.Snapshot \
@@ -56,6 +57,4 @@ flatpak override --user \
   --filesystem=/var/home/wmortl/VMs/DOS:rw \
   io.github.dosbox-staging
 flatpak override --user --show
-
-
 
