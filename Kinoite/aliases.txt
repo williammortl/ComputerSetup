@@ -5,11 +5,8 @@ alias dir='ls -l'
 alias dira='ls -la'
 
 # ai vm
-alias ai_start='virsh -c qemu:///system start "Fedora Server"'
-alias ai_stop='virsh -c qemu:///system shutdown "Fedora Server"'
-alias ai_status='virsh -c qemu:///system domstate "Fedora Server"'
-alias ai_console='virsh -c qemu:///system console "Fedora Server"'
-alias ai='ssh -Y room10'
+alias dev_vm_start='virsh -c qemu:///system start "Fedora Server (Defiant)"'
+alias dev_vm='ssh -Y defiant'
 
 # distrobox
 alias ubnt='distrobox enter ubnt'
