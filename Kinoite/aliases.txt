@@ -12,5 +12,7 @@ alias ai_console='virsh -c qemu:///system console "Fedora Server"'
 alias ai='ssh -Y room10'
 
 # distrobox
+alias ubnt='distrobox enter ubnt'
 alias dev='distrobox enter dev'
 alias prod='distrobox enter prod'
+
