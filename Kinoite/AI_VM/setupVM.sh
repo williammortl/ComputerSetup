@@ -25,6 +25,8 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
+curl -fsSL https://dev.meta.ai/install.sh | bash
+
 sudo mkdir -p /etc/ssh/sshd_config.d
 
 echo 'X11Forwarding yes' | \

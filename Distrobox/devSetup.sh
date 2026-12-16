@@ -30,7 +30,7 @@ name=Kubernetes
 baseurl=https://pkgs.k8s.io/core:/stable:/v1.36/rpm/
 enabled=1
 gpgcheck=1
-gpgkey=https://k8s.io
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.36/rpm/repodata/repomd.xml.key
 EOF
 
 sudo dnf update --refresh && sudo dnf install -y kubectl
