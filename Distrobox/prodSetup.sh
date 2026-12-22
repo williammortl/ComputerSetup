@@ -7,8 +7,6 @@ sudo dnf install \
 
 distrobox-export --app texstudio
 
-# don't forget zoom and slack!
-
-distrobox-export --app zoom
+# don't forget slack!
 
 distrobox-export --app slack

@@ -6,7 +6,6 @@ sudo rpm-ostree install \
     fastfetch \
     git \
     vim \
-    neovim \
     qemu-kvm \
     libvirt-daemon-config-network \
     libvirt-daemon-kvm \
@@ -25,15 +24,9 @@ sudo flatpak install \
     org.libreoffice.LibreOffice \
     org.mozilla.thunderbird \
     org.gimp.GIMP \
-    org.kde.kate \
-    org.gnome.gedit \
-    org.fedoraproject.MediaWriter \
     se.sjoerd.Graphs \
     io.dbeaver.DBeaverCommunity \
     io.podman_desktop.PodmanDesktop \
-    org.kde.marknote \
-    org.kde.drawy \
-    org.gnome.Snapshot \
     org.remmina.Remmina
 
 # Disable OpenSSH server and socket activation
@@ -57,4 +50,7 @@ flatpak override --user \
   --filesystem=/var/home/wmortl/VMs/DOS:rw \
   io.github.dosbox-staging
 flatpak override --user --show
+
+# mask sleep and hibernate
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 

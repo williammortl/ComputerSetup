@@ -10,6 +10,10 @@ distrobox-export --app basic256
 
 distrobox-export --app vlc
 
+# for zoom
+sudo apt install --no-install-recommends gnome-settings-daemon-common
+
+#code
 curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg
 echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list
 sudo apt-get update && sudo apt-get install spotify-client
@@ -24,3 +28,6 @@ cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sou
 sudo apt update && sudo apt install signal-desktop
 
 distrobox-export --app signal-desktop
+
+# dont forget zoom!
+
