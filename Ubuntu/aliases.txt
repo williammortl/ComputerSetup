@@ -1,0 +1,15 @@
+# standard aliases
+alias cls='clear && fastfetch'
+alias ls='LC_ALL=C ls -X --group-directories-first --color=auto'
+alias dir='ls -l'
+alias dira='ls -la'
+
+# ai vm
+alias dev_vm_start='virsh -c qemu:///system start "Fedora Server (Defiant)"'
+alias dev_vm='ssh -Y defiant'
+
+# distrobox
+alias ubnt='distrobox enter ubnt'
+alias dev='distrobox enter dev'
+alias prod='distrobox enter prod'
+
