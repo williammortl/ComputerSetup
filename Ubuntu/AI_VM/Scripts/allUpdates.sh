@@ -1,8 +1,9 @@
 #!/usr/bin/bash
 
-sudo dnf update --refresh
+sudo apt update
+sudo apt dist-upgrade -y
+sudo apt autoremove
+sudo snap refresh
 rustup update
-agy update
-codex update
 npm update -g
-cd ~/Code && ./update_all_git.sh
+

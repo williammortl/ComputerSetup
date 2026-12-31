@@ -1,0 +1,10 @@
+# Load standard FreeBSD environment variables (PATH, EDITOR, PAGER, etc.)
+if [ -f "$HOME/.profile" ]; then
+    . "$HOME/.profile"
+fi
+
+# Load interactive Bash settings, prompt, and aliases
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi
+

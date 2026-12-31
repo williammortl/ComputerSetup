@@ -65,6 +65,7 @@ EOF
 sudo apt update
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl start docker
+sudo usermod -aG docker $USER # needed for kind
 
 # dhcp fix
 # Remove existing DHCP range

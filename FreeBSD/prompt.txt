@@ -1,0 +1,9 @@
+BLUE=$(printf '\033[38;5;81m')
+RED=$(printf '\033[31m')
+WHITE=$(printf '\033[97m')
+GREEN=$(printf '\033[32m')
+YELLOW=$(printf '\033[33m')
+RESET=$(printf '\033[0m')
+
+PS1='😈 ${RESET}${BLUE}${USER}${RESET}${GREEN}@${RESET}${WHITE}$(hostname -s) ${RED}${PWD} ${GREEN}% ${WHITE}'
+
